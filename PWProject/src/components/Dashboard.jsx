@@ -462,7 +462,7 @@ const Dashboard = () => {
 
   return (
     <div style={styles.global}>
-      <header style={styles.header}>
+      {/* <header style={styles.header}>
         <div style={styles.logo}>CodeCanvas</div>
         <nav style={styles.nav}>
           <button style={styles.allCoursesBtn} onClick={scrollToCourses}>
@@ -476,7 +476,7 @@ const Dashboard = () => {
         >
           Login
         </button>
-      </header>
+      </header> */}
 
       <section style={styles.hero}>
         <div style={styles.heroText}>

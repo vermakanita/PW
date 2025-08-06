@@ -149,7 +149,7 @@ const Cart = () => {
 
   return (
     <>
-      <Header title="Cart" />
+      {/* <Header title="Cart" /> */}
       <div className="cart-container">
         <div className="cart-header">
           

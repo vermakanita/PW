@@ -4,6 +4,7 @@ const LoginPage = () => {
   const handleOTPRequest = () => {
     // Handle OTP request logic here
     window.location.href = '/home';
+    localStorage.setItem('isLoggedIn', 'true');
   };
 
   const styles = {

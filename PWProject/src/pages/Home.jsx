@@ -2,11 +2,12 @@ import React from "react";
 import Card from "../components/Card";
 import { FaLaptopCode, FaCode } from "react-icons/fa";
 import Header from "../components/Header";
-
+import Navbar from "../components/Navbar";
 const Home = () => {
   return (
     <>
-      <Header title="Home" showBackButton={false} />
+    
+      {/* < showBackButton={false} /> */}
       <div className="container">
         <h2>Select the category you want...</h2>
         <div className="grid">

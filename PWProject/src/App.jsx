@@ -9,18 +9,43 @@ import Payment from "./pages/Payment";
 import CourseDetails from "./pages/CourseDetails";
 import Dashboard from "./components/Dashboard";
 import LoginPage from "./components/LoginPage";
+import Navbar from "./components/Navbar";
 
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<Dashboard />} />
+      <Route path="/" element={
+        <>
+        <Navbar />
+        <Dashboard />
+        </>
+        } />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/home" element={<Home />} />
+      <Route path="/home" element={
+        <>
+        <Navbar />
+        <Home />
+        </>
+        } />
       <Route path="/web-development" element={<WebDevelopment />} />
-      <Route path="/programming-languages" element={<ProgrammingLanguages />} />
-      <Route path="/cart/:category/:courseName" element={<Cart />} />
+      <Route path="/programming-languages" element={
+         
+        <ProgrammingLanguages />
+         
+        } />
+      <Route path="/cart/:category/:courseName" element={
+        <>
+        <Navbar />
+        <Cart />
+        </>
+        } />
       <Route path="/cart" element={<Cart />} />
-      <Route path="/payment/:category/:courseName" element={<Payment />} />
+      <Route path="/payment/:category/:courseName" element={
+        <>
+        <Navbar />
+        <Payment />
+        </>
+        } />
       <Route path="/payment" element={<Payment />} />
       <Route
         path="/course-details/web-development/:courseName"
