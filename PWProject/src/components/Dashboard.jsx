@@ -1,6 +1,8 @@
 // src/pages/Dashboard.jsx
-import React from "react";
+// import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 
 const Dashboard = () => {
   const redirectToLogin = () => {
@@ -11,13 +13,55 @@ const Dashboard = () => {
   const scrollToCourses = () => {
     const coursesSection = document.getElementById('courses-section');
     if (coursesSection) {
-      coursesSection.scrollIntoView({ 
+      coursesSection.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
       });
     }
   };
+  
 
+  const slides = [
+    {
+      text: "India's Trusted & Affordable Educational Platform For Developer's",
+      image:
+        "https://images.unsplash.com/photo-1596495577886-d920f1fb7238",
+      bg: "linear-gradient(to right, #e0f7fa, #ffffff)"
+    },
+    {
+      text: "India's #1 Coding Hub Empowering Developers",
+      image:
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+      bg: "linear-gradient(to right, #fef3c7, #ffffff)"
+    },
+    // {
+    //   text: "Learn with Live Projects & Mentors",
+    //   image:
+    //     "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.linkedin.com%2Fpulse%2Fsignificance-live-projects-education-bridging-gap-between-learning-alzgf&psig=AOvVaw3Vqn4_E84dqgVSZD47R4bw&ust=1754546481682000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCPjdg5LB9Y4DFQAAAAAdAAAAABAL",
+    //   bg: "linear-gradient(to right, #ede7f6, #ffffff)"
+    // },
+    {
+      text: "Build Your Career with AI-integrated Training",
+      image:
+        "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
+      bg: "linear-gradient(to right, #f1f8e9, #ffffff)"
+    },
+    {
+      text: "Join 1M+ Happy Learners Across India",
+      image:
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c",
+      bg: "linear-gradient(to right, #fff3e0, #ffffff)"
+    }
+  ];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
+  const goToSlide = (i) => setIndex(i);
   // Internal CSS styles
   const styles = {
     // Global reset styles
@@ -28,7 +72,7 @@ const Dashboard = () => {
       fontFamily: 'Arial, sans-serif',
       backgroundColor: '#f9f9f9'
     },
-    
+
     // Header styles
     header: {
       backgroundColor: 'white',
@@ -69,48 +113,70 @@ const Dashboard = () => {
       borderRadius: '5px',
       cursor: 'pointer'
     },
-    
-    // Hero section styles
-    hero: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '60px',
-      background: 'linear-gradient(to right, #eef2ff, #ffffff)',
-      minHeight: '500px'
+
+    // slider section styles
+     slider: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: "60px 60px 40px",
+      background: slides[index].bg,
+      minHeight: "500px",
+      position: "relative",
+      transition: "background 0.10s ease-in-out",
+      // 🔧 Removed transform to prevent cut-off
     },
-    heroText: {
-      maxWidth: '600px'
+
+    textBox: {
+      maxWidth: "650px",
+      animation: "slideInLeft 1s ease-in-out"
     },
-    heroTitle: {
-      fontSize: '2.5rem',
-      marginBottom: '20px'
+    heading: {
+      fontSize: "2.6rem",
+      fontWeight: "bold",
+      marginBottom: "25px",
+      lineHeight: "1.4"
     },
     highlight: {
-      color: '#6c63ff'
+      color: "#5f38e9"
     },
-    heroParagraph: {
-      fontSize: '1rem',
-      marginBottom: '30px',
-      color: '#666'
+    paragraph: {
+      fontSize: "1.1rem",
+      marginBottom: "35px",
+      color: "#555"
     },
-    heroButton: {
-      backgroundColor: '#6c63ff',
-      color: 'white',
-      padding: '12px 30px',
-      border: 'none',
-      fontSize: '1rem',
-      borderRadius: '6px',
-      cursor: 'pointer'
+    btn: {
+      backgroundColor: "#5f38e9",
+      color: "white",
+      padding: "14px 32px",
+      border: "none",
+      fontSize: "1rem",
+      borderRadius: "8px",
+      cursor: "pointer",
+      fontWeight: "bold",
+      boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
     },
-    heroImages: {
-      position: 'relative'
+    image: {
+      width: "400px",
+      borderRadius: "20px",
+      boxShadow: "0 8px 24px rgba(0,0,0,0.1)",
+      animation: "slideInRight 1s ease-in-out"
     },
-    heroImage: {
-      width: '150px',
-      borderRadius: '50%'
+    dots: {
+      display: "flex",
+      justifyContent: "center",
+      marginTop: "10px",
+      gap: "10px"
     },
-    
+    dot: (active) => ({
+      width: "12px",
+      height: "12px",
+      borderRadius: "50%",
+      background: active ? "#5f38e9" : "#ccc",
+      cursor: "pointer",
+      transition: "background 0.3s ease"
+    }),
+
     // Features section styles
     features: {
       display: 'flex',
@@ -135,7 +201,7 @@ const Dashboard = () => {
       fontSize: '0.9rem',
       color: '#666'
     },
-    
+
     // Categories section styles
     categories: {
       padding: '60px 30px',
@@ -201,7 +267,7 @@ const Dashboard = () => {
       cursor: 'pointer',
       alignSelf: 'flex-start'
     },
-    
+
     // Video section styles
     promoVideo: {
       display: 'flex',
@@ -220,7 +286,7 @@ const Dashboard = () => {
       height: '100%',
       borderRadius: '12px'
     },
-    
+
     // Trusted platform section styles
     trustedPlatform: {
       textAlign: 'center',
@@ -278,7 +344,7 @@ const Dashboard = () => {
       cursor: 'pointer',
       transition: '0.3s'
     },
-    
+
     // Team section styles
     ourTeamSection: {
       padding: '50px 20px',
@@ -310,7 +376,7 @@ const Dashboard = () => {
       filter: 'grayscale(100%)',
       transition: 'all 0.3s ease'
     },
-    
+
     // Web dev resources section styles
     sectionTitle: {
       textAlign: 'center',
@@ -373,7 +439,7 @@ const Dashboard = () => {
     card3: {
       backgroundColor: '#e6fff2'
     },
-    
+
     // Clients section styles
     clientsSection: {
       padding: '60px 20px',
@@ -415,7 +481,7 @@ const Dashboard = () => {
       color: '#555',
       fontSize: '0.85rem'
     },
-    
+
     // Collaboration section styles
     collabSection: {
       padding: '60px 20px',
@@ -462,6 +528,112 @@ const Dashboard = () => {
 
   return (
     <div style={styles.global}>
+      <style>
+        {`
+          @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+          }
+          .courses-animate-heading {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.4,0,0.2,1) both;
+            color: #5f38e9;
+            text-shadow: 0 2px 8px rgba(95,56,233,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+          }
+          .courses-animate-card {
+            animation: fadeSlideUp 0.7s cubic-bezier(0.4,0,0.2,1) both;
+            position: relative;
+            overflow: visible;
+          }
+          .courses-animate-card.stagger-1 { animation-delay: 0.1s; }
+          .courses-animate-card.stagger-2 { animation-delay: 0.2s; }
+          .courses-animate-card.stagger-3 { animation-delay: 0.3s; }
+          .courses-animate-card.stagger-4 { animation-delay: 0.4s; }
+          .courses-animate-card.stagger-5 { animation-delay: 0.5s; }
+          .courses-sticker {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            width: 48px;
+            height: 48px;
+            z-index: 2;
+            animation: stickerBounce 1.6s infinite alternate cubic-bezier(0.4,0,0.2,1);
+            pointer-events: none;
+          }
+          @keyframes stickerBounce {
+            0% { transform: scale(1) rotate(-8deg); }
+            50% { transform: scale(1.12) rotate(8deg); }
+            100% { transform: scale(1) rotate(-8deg); }
+          }
+          .course-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+            position: relative;
+          }
+          .course-title-row .course-title-text {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #181818;
+            letter-spacing: 0.5px;
+            text-align: left;
+            line-height: 1.1;
+            white-space: nowrap;
+          }
+          .course-title-row .course-sticker-inline {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            margin-left: 0;
+            margin-bottom: 0;
+            vertical-align: middle;
+            z-index: 2;
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), filter 0.3s;
+          }
+          .courses-animate-card:hover .course-title-row .course-sticker-inline {
+            transform: scale(1.18);
+            filter: drop-shadow(0 0 12px #a1c4fd) drop-shadow(0 2px 8px rgba(95,56,233,0.18));
+          }
+          .courses-animate-card.stagger-1:hover {
+            background: #fff6f7;
+            box-shadow: 0 8px 32px #ffebee99, 0 2px 12px rgba(95,56,233,0.10);
+            transform: translateY(-8px) scale(1.03);
+            border: 1.5px solid #000;
+          }
+          .courses-animate-card.stagger-2:hover {
+            background: #fffef7;
+            box-shadow: 0 8px 32px #fff8e199, 0 2px 12px rgba(95,56,233,0.10);
+            transform: translateY(-8px) scale(1.03);
+            border: 1.5px solid #000;
+          }
+          .courses-animate-card.stagger-3:hover {
+            background: #fffcf2;
+            box-shadow: 0 8px 32px #fffde799, 0 2px 12px rgba(95,56,233,0.10);
+            transform: translateY(-8px) scale(1.03);
+            border: 1.5px solid #000;
+          }
+          .courses-animate-card.stagger-4:hover {
+            background: #f7faff;
+            box-shadow: 0 8px 32px #e3f2fd99, 0 2px 12px rgba(95,56,233,0.10);
+            transform: translateY(-8px) scale(1.03);
+            border: 1.5px solid #000;
+          }
+          .courses-animate-card.stagger-5:hover {
+            background: #f8f6ff;
+            box-shadow: 0 8px 32px #ede7f699, 0 2px 12px rgba(95,56,233,0.10);
+            transform: translateY(-8px) scale(1.03);
+            border: 1.5px solid #000;
+          }
+          .courses-animate-card:hover {
+            border: 1.5px solid #000 !important;
+          }
+        `}
+      </style>
       <header style={styles.header}>
         <div style={styles.logo}>CodeCanvas</div>
         <nav style={styles.nav}>
@@ -478,23 +650,38 @@ const Dashboard = () => {
         </button>
       </header>
 
-      <section style={styles.hero}>
-        <div style={styles.heroText}>
-          <h1 style={styles.heroTitle}>
-            India's <span style={styles.highlight}>Trusted & Affordable</span>
-            <br />
-            Educational Platform For Developer's
+        <section style={styles.slider}>
+        <div style={styles.textBox}>
+          <h1 style={styles.heading}>
+            {slides[index].text.split(" ").map((word, i) =>
+              word.toLowerCase() === "trusted" ||
+              word.toLowerCase() === "affordable" ||
+              word.toLowerCase().includes("ai") ||
+              word.toLowerCase() === "live" ||
+              word.includes("1M+") ? (
+                <span key={i} style={styles.highlight}>{word} </span>
+              ) : (
+                word + " "
+              )
+            )}
           </h1>
-          <p style={styles.heroParagraph}>
-            Unlock your potential by signing up with CodeCanvas - The most
-            affordable learning solution
+          <p style={styles.paragraph}>
+            Unlock your potential by signing up with CodeCanvas – India's creative learning platform.
           </p>
-          <button style={styles.heroButton}>Get Started</button>
+          <button style={styles.btn}>Get Started</button>
         </div>
-        <div style={styles.heroImages}>
-          <img src="indew.jpeg" alt="Indew" style={styles.heroImage} />
-        </div>
+        <img src={slides[index].image} alt="Slide Visual" style={styles.image} />
       </section>
+
+      <div style={styles.dots}>
+        {slides.map((_, i) => (
+          <div
+            key={i}
+            style={styles.dot(i === index)}
+            onClick={() => goToSlide(i)}
+          ></div>
+        ))}
+      </div>
 
       <section style={styles.features}>
         <div style={styles.featureBox}>
@@ -507,19 +694,19 @@ const Dashboard = () => {
           <p style={styles.featureText}>Interactive classes</p>
         </div>
         <div style={styles.featureBox}>
-          <img 
-            src="https://cdn-icons-png.flaticon.com/512/3281/3281289.png" 
-            alt="Real World Problems" 
-            style={styles.featureImage} 
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3281/3281289.png"
+            alt="Real World Problems"
+            style={styles.featureImage}
           />
           <h4 style={styles.featureTitle}>1000+</h4>
           <p style={styles.featureText}>Real World Problems</p>
         </div>
         <div style={styles.featureBox}>
-          <img 
-            src="https://cdn-icons-png.flaticon.com/512/1940/1940611.png" 
-            alt="Doubt Solving" 
-            style={styles.featureImage} 
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1940/1940611.png"
+            alt="Doubt Solving"
+            style={styles.featureImage}
           />
           <h4 style={styles.featureTitle}>24 x 7</h4>
           <p style={styles.featureText}>Doubt solving sessions</p>
@@ -527,15 +714,18 @@ const Dashboard = () => {
       </section>
 
       <section id="courses-section" style={styles.categories}>
-        <h2 style={styles.categoriesTitle}>Our Courses</h2>
+        <h2 className="courses-animate-heading" style={styles.categoriesTitle}>Our Courses</h2>
         <p style={styles.categoriesParagraph}>
-          PW is preparing students for 35+ exam categories. Scroll down to find
+          CodeCanvas is preparing students for 35+ exam categories. Scroll down to find
           the one you are preparing for
         </p>
         <div style={styles.categoryGrid}>
-          <div style={styles.category} onClick={redirectToLogin}>
+          <div className="courses-animate-card stagger-1" style={styles.category} onClick={redirectToLogin}>
             <div>
-              <h3 style={styles.categoryTitle}>MERN FULL STACK</h3>
+              <div className="course-title-row">
+                <span className="course-title-text">MERN FULL STACK</span>
+                <img className="course-sticker-inline" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MERN Sticker" />
+              </div>
               <div style={styles.tags}>
                 <span style={styles.tag}>Html</span>
                 <span style={styles.tag}>Css</span>
@@ -556,9 +746,12 @@ const Dashboard = () => {
             </div>
             <button style={styles.categoryButton}>Explore Category →</button>
           </div>
-          <div style={styles.category} onClick={redirectToLogin}>
+          <div className="courses-animate-card stagger-2" style={styles.category} onClick={redirectToLogin}>
             <div>
-              <h3 style={styles.categoryTitle}>Python Full Stack</h3>
+              <div className="course-title-row">
+                <span className="course-title-text">Python Full Stack</span>
+                <img className="course-sticker-inline" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Sticker" />
+              </div>
               <div style={styles.tags}>
                 <span style={styles.tag}>Html</span>
                 <span style={styles.tag}>Css</span>
@@ -578,9 +771,12 @@ const Dashboard = () => {
             </div>
             <button style={styles.categoryButton}>Explore Category →</button>
           </div>
-          <div style={styles.category} onClick={redirectToLogin}>
+          <div className="courses-animate-card stagger-3" style={styles.category} onClick={redirectToLogin}>
             <div>
-              <h3 style={styles.categoryTitle}>Java Full Stack</h3>
+              <div className="course-title-row">
+                <span className="course-title-text">Java Full Stack</span>
+                <img className="course-sticker-inline" src="https://cdn-icons-png.flaticon.com/512/226/226777.png" alt="Java Sticker" />
+              </div>
               <div style={styles.tags}>
                 <span style={styles.tag}>Html</span>
                 <span style={styles.tag}>Css</span>
@@ -600,9 +796,12 @@ const Dashboard = () => {
             </div>
             <button style={styles.categoryButton}>Explore Category →</button>
           </div>
-          <div style={styles.category} onClick={redirectToLogin}>
+          <div className="courses-animate-card stagger-4" style={styles.category} onClick={redirectToLogin}>
             <div>
-              <h3 style={styles.categoryTitle}>Front-End</h3>
+              <div className="course-title-row">
+                <span className="course-title-text">Front-End</span>
+                <img className="course-sticker-inline" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Sticker" />
+              </div>
               <div style={styles.tags}>
                 <span style={styles.tag}>Html</span>
                 <span style={styles.tag}>Css</span>
@@ -619,9 +818,12 @@ const Dashboard = () => {
             </div>
             <button style={styles.categoryButton}>Explore Category →</button>
           </div>
-          <div style={styles.category} onClick={redirectToLogin}>
+          <div className="courses-animate-card stagger-5" style={styles.category} onClick={redirectToLogin}>
             <div>
-              <h3 style={styles.categoryTitle}>C and C++</h3>
+              <div className="course-title-row">
+                <span className="course-title-text">C and C++</span>
+                <img className="course-sticker-inline" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Sticker" />
+              </div>
               <div style={styles.tags}>
                 <span style={styles.tag}>Logic Building</span>
                 <span style={styles.tag}>500+ Programming Practice Question</span>
@@ -655,11 +857,11 @@ const Dashboard = () => {
         </p>
 
         <div style={styles.statsCards}>
-          <div style={{...styles.statsCard, backgroundColor: "#fff2dc"}}>
+          <div style={{ ...styles.statsCard, backgroundColor: "#fff2dc" }}>
             <h3 style={styles.statsCardTitle}>1Million+</h3>
             <p style={styles.statsCardText}>Happy Students</p>
           </div>
-          <div style={{...styles.statsCard, backgroundColor: "#ffefef"}}>
+          <div style={{ ...styles.statsCard, backgroundColor: "#ffefef" }}>
             <h3 style={styles.statsCardTitle}>500+</h3>
             <p style={styles.statsCardText}>Interview Passsed</p>
             <img
@@ -668,13 +870,13 @@ const Dashboard = () => {
               style={styles.statsCardImage}
             />
           </div>
-          <div style={{...styles.statsCard, backgroundColor: "#e6f7ff"}}>
+          <div style={{ ...styles.statsCard, backgroundColor: "#e6f7ff" }}>
             <h3 style={styles.statsCardTitle}>15000+</h3>
             <p style={styles.statsCardText}>Video Lectures</p>
           </div>
         </div>
         <a href="/login"><button style={styles.getStartedBtn}>Get Started</button></a>
-        
+
       </section>
 
       <section style={styles.ourTeamSection}>
@@ -699,7 +901,7 @@ const Dashboard = () => {
       </section>
 
       <section style={styles.cardContainer}>
-        <div style={{...styles.resourceCard, ...styles.card1, width: "20%", height: "300px"}}>
+        <div style={{ ...styles.resourceCard, ...styles.card1, width: "20%", height: "300px" }}>
           <h2 style={styles.resourceCardTitle}>HTML & CSS Modules</h2>
           <img
             src="https://cdn-icons-png.flaticon.com/512/732/732190.png"
@@ -715,7 +917,7 @@ const Dashboard = () => {
           </a>
         </div>
 
-        <div style={{...styles.resourceCard, ...styles.card2}}>
+        <div style={{ ...styles.resourceCard, ...styles.card2 }}>
           <h2 style={styles.resourceCardTitle}>JavaScript Solutions</h2>
           <img
             src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png"
@@ -731,7 +933,7 @@ const Dashboard = () => {
           </a>
         </div>
 
-        <div style={{...styles.resourceCard, ...styles.card3}}>
+        <div style={{ ...styles.resourceCard, ...styles.card3 }}>
           <h2 style={styles.resourceCardTitle}>React Notes</h2>
           <img
             src="https://cdn-icons-png.flaticon.com/512/919/919851.png"
